@@ -41,6 +41,9 @@ class Game {
 const games = [
     new Game('Hghtway Cars', 'https://www.onlinegames.io/games/2023/construct/211/highway-cars/index.html', 'html'),
      new Game('Cut The Rope', 'https://play.famobi.com/cut-the-rope', 'html'),
+    new Game('Bubble Tower 3D', 'https://play.famobi.com/bubble-tower-3d', 'html'),
+    new Game('Cannon Balls 3D', 'https://play.famobi.com/cannon-balls-3d', 'html'),
+    new Game('Onet Connect Classic', 'https://play.famobi.com/onet-connect-classic', 'html'),
     
     
 ];
