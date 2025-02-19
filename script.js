@@ -40,6 +40,8 @@ class Game {
 // Initialize games
 const games = [
     new Game('Hghtway Cars', 'https://www.onlinegames.io/games/2023/construct/211/highway-cars/index.html', 'html'),
+     new Game('Cut The Rope', 'https://play.famobi.com/cut-the-rope', 'html'),
+    
     
 ];
 
