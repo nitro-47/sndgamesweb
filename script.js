@@ -1,0 +1,93 @@
+class Game {
+    constructor(title, embedUrl, category) {
+        this.title = title;
+        this.embedUrl = embedUrl;
+        this.category = category;
+    }
+
+    createCard() {
+        const card = document.createElement('div');
+        card.className = `game-card ${this.category}`;
+        card.innerHTML = `
+            <button class="fullscreen-btn" title="Toggle Fullscreen">⛶</button>
+            <div class="game-title">${this.title}</div>
+            <iframe 
+                class="game-frame" 
+                src="${this.embedUrl}" 
+                frameborder="0" 
+                allowfullscreen
+            ></iframe>
+        `;
+        
+        const fullscreenBtn = card.querySelector('.fullscreen-btn');
+        fullscreenBtn.addEventListener('click', () => this.toggleFullscreen(card));
+        
+        return card;
+    }
+
+    toggleFullscreen(element) {
+        if (!document.fullscreenElement) {
+            if (element.requestFullscreen) element.requestFullscreen();
+            else if (element.mozRequestFullScreen) element.mozRequestFullScreen();
+            else if (element.webkitRequestFullscreen) element.webkitRequestFullscreen();
+            else if (element.msRequestFullscreen) element.msRequestFullscreen();
+        } else {
+            if (document.exitFullscreen) document.exitFullscreen();
+        }
+    }
+}
+
+// Initialize games
+const games = [
+    new Game('Hghtway Cars', 'https://www.onlinegames.io/games/2023/construct/211/highway-cars/index.html', 'html'),
+    
+];
+
+const gameContainer = document.getElementById('gameContainer');
+const searchInput = document.getElementById('searchInput');
+
+// Initialize game grid
+function initGames() {
+    games.forEach(game => {
+        gameContainer.appendChild(game.createCard());
+    });
+}
+
+// Filter games by category
+function filterGames(category) {
+    const gameCards = document.getElementsByClassName('game-card');
+    Array.from(gameCards).forEach(card => {
+        card.style.display = category === 'all' || card.classList.contains(category) ? 'block' : 'none';
+    });
+}
+
+// Search functionality
+searchInput.addEventListener('input', (e) => {
+    const searchTerm = e.target.value.toLowerCase();
+    const gameCards = document.getElementsByClassName('game-card');
+    
+    Array.from(gameCards).forEach(card => {
+        const title = card.querySelector('.game-title').textContent.toLowerCase();
+        card.style.display = title.includes(searchTerm) ? 'block' : 'none';
+    });
+});
+
+// Fullscreen handlers
+document.addEventListener('fullscreenchange', handleFullscreen);
+document.addEventListener('webkitfullscreenchange', handleFullscreen);
+document.addEventListener('mozfullscreenchange', handleFullscreen);
+document.addEventListener('MSFullscreenChange', handleFullscreen);
+
+function handleFullscreen() {
+    const fullscreenBtn = document.querySelector('.game-card:fullscreen .fullscreen-btn');
+    if (document.fullscreenElement) {
+        fullscreenBtn.textContent = '❎';
+    } else {
+        document.querySelectorAll('.fullscreen-btn').forEach(btn => {
+            btn.textContent = '⛶';
+        });
+    }
+}
+
+// Initialize on load
+window.onload = initGames;

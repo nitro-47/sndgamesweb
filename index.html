@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro Arcade Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="crt">
+    <header>
+        <h1>SND GAME HUB</h1>
+    </header>
+
+    <nav class="nav">
+        <button class="nav-button" onclick="filterGames('all')">All Games</button>
+        <button class="nav-button" onclick="filterGames('arcade')">Arcade</button>
+        <button class="nav-button" onclick="filterGames('html')">HTML</button>
+        <button class="nav-button" onclick="filterGames('sega')">Sega</button>
+        <button class="nav-button" onclick="filterGames('atari')">Atari</button>
+    </nav>
+
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Search games..." class="search-input">
+    </div>
+
+    <div class="game-grid" id="gameContainer"></div>
+
+    <footer>
+        <p>MADE BY SND GAMES PVT,LTD IC</p>
+        <p>© 2025 Arcade Hub - HEX ISC and SND Games</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
