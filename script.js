@@ -26,11 +26,13 @@ class Game {
     }
 
     toggleFullscreen(element) {
+        const iframe = element.querySelector('.game-frame');
+        
         if (!document.fullscreenElement) {
-            if (element.requestFullscreen) element.requestFullscreen();
-            else if (element.mozRequestFullScreen) element.mozRequestFullScreen();
-            else if (element.webkitRequestFullscreen) element.webkitRequestFullscreen();
-            else if (element.msRequestFullscreen) element.msRequestFullscreen();
+            if (iframe.requestFullscreen) iframe.requestFullscreen();
+            else if (iframe.mozRequestFullScreen) iframe.mozRequestFullScreen();
+            else if (iframe.webkitRequestFullscreen) iframe.webkitRequestFullscreen();
+            else if (iframe.msRequestFullscreen) iframe.msRequestFullscreen();
         } else {
             if (document.exitFullscreen) document.exitFullscreen();
         }
@@ -39,13 +41,11 @@ class Game {
 
 // Initialize games
 const games = [
-    new Game('Hghtway Cars', 'https://www.onlinegames.io/games/2023/construct/211/highway-cars/index.html', 'html'),
-     new Game('Cut The Rope', 'https://play.famobi.com/cut-the-rope', 'html'),
+    new Game('Highway Cars', 'https://www.onlinegames.io/games/2023/construct/211/highway-cars/index.html', 'html'),
+    new Game('Cut The Rope', 'https://play.famobi.com/cut-the-rope', 'html'),
     new Game('Bubble Tower 3D', 'https://play.famobi.com/bubble-tower-3d', 'html'),
-    new Game('Cannon Balls 3D', 'https://play.famobi.com/cannon-balls-3d', 'html'),
+    new Game('Cannon Balls 3D', 'https://play.famobi.com/cannon-balls-3d', 'html'), 
     new Game('Onet Connect Classic', 'https://play.famobi.com/onet-connect-classic', 'html'),
-    
-    
 ];
 
 const gameContainer = document.getElementById('gameContainer');
@@ -84,14 +84,16 @@ document.addEventListener('mozfullscreenchange', handleFullscreen);
 document.addEventListener('MSFullscreenChange', handleFullscreen);
 
 function handleFullscreen() {
-    const fullscreenBtn = document.querySelector('.game-card:fullscreen .fullscreen-btn');
-    if (document.fullscreenElement) {
-        fullscreenBtn.textContent = '❎';
-    } else {
-        document.querySelectorAll('.fullscreen-btn').forEach(btn => {
-            btn.textContent = '⛶';
-        });
-    }
+    document.querySelectorAll('.game-card').forEach(card => {
+        const fullscreenBtn = card.querySelector('.fullscreen-btn');
+        const iframe = card.querySelector('.game-frame');
+        
+        if (document.fullscreenElement === iframe) {
+            fullscreenBtn.textContent = '❎'; // Exit fullscreen icon
+        } else {
+            fullscreenBtn.textContent = '⛶'; // Fullscreen icon
+        }
+    });
 }
 
 // Initialize on load
