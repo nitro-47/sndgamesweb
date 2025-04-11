@@ -101,7 +101,7 @@ const games = [
     new Game('Candy Bubble', 'https://play.famobi.com/candy-bubble', 'html'),
     new Game('Football Tricks', 'https://play.famobi.com/football-tricks', 'html'),
     new Game('Basketball Master', 'https://play.famobi.com/basketball-master', 'html'),
-    new Game('Tina - Detective', 'https://play.famobi.com/tina-detective', 'html'),
+
     new Game('My Dolphin Show', 'https://play.famobi.com/my-dolphin-show', 'html'),
     new Game('Moto X3M', 'https://play.famobi.com/moto-x3m', 'html'),
     new Game('Moto X3M Pool Party', 'https://play.famobi.com/moto-x3m-pool-party', 'html'),
