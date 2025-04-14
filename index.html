@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro Arcade Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <link id="themeStylesheet" rel="stylesheet" href="style.css">
+</head>
+<body class="crt">
+    <header>
+        <h1>SND GAME HUB</h1>
+        <p>THERE ARE STILL NOT WORKING GAMES, ALL WILL BE FIXED IN THE NEXT UPDATE</p>
+        <div class="theme-switcher">
+            <button id="themeButton" onclick="openThemeModal()">T</button>
+        </div>
+    </header>
+
+    <nav class="nav">
+        <button class="nav-button" onclick="filterGames('all')">All Games</button>
+        <button class="nav-button" onclick="filterGames('arcade')">Arcade</button>
+        <button class="nav-button" onclick="filterGames('html')">HTML</button>
+        <button class="nav-button" onclick="filterGames('od')">Older Devices</button>
+        <button class="nav-button" onclick="filterGames('atari')">Atari</button>
+    </nav>
+
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Search Any Game" class="searchbar">
+    </div>
+
+    <div class="game-grid" id="gameContainer"></div>
+
+    <!-- Add this modal structure inside the <body> tag -->
+    <div id="privacypolicy" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closePrivacyModal()">&times;</span>
+            <h2>Privacy Policy</h2>
+            <p><strong>Last Updated:</strong> April 9, 2025</p>
+            <p>At Arcade Hub, your privacy is our priority. We do not collect, store, or share any personal information from our users. Our platform is designed to be simple, secure, and anonymous.</p>
+            <p>For the full privacy policy, <a href="privacypolicyfull.html" target="_blank">click here</a>.</p>
+        </div>
+    </div>
+
+    <!-- Add this modal structure for the theme menu -->
+    <div id="themeModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeThemeModal()">&times;</span>
+            <h2>Select Theme</h2>
+            <select id="themeSelect" onchange="switchTheme()">
+                <option value="style.css">Fun Theme</option>
+                <option value="calmtheme.css">Calm Theme</option>
+                <option value="neontheme.css">Neon Theme</option>
+                <option value="pasteltheme.css">Pastel Theme</option>
+                <option value="retrotheme.css">Retro Theme</option>
+                <option value="futuretheme.css">Future Theme</option>
+
+            </select>
+        </div>
+    </div>
+
+    <footer>
+        <h5>MADE BY AKS-SOFT Copyright 2025. All rights reserved.</h5>
+        <button class="link-button" onclick="openPrivacyModal()">Privacy Policy</button>
+        <button class="link-button" onclick="window.open('credits.html', '_blank')">Credits</button>
+
+                <div class="sndwatermark">sndGames</div>
+    </footer>
+    
+    <script src="games.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
