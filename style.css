@@ -12,25 +12,25 @@ body {
     padding: 0;
     width: 100%;
     overflow-x: hidden; /* Prevent horizontal scrolling */
-    background: linear-gradient(135deg, #00d4ff, #5a00d4); /* Cyan to Dark Purple Gradient */
+    background: linear-gradient(90deg, #00d4ff, #5a00d4); /* Cyan to Dark Purple Gradient */
     color: #fff; /* White text for contrast */
     min-height: 100vh;
     line-height: 1.6;
 }
 
 header {
-    background: linear-gradient(90deg, #00d4ff, #7a00ff); /* Cyan to Purple Gradient */
+    background: linear-gradient(10deg, #00d4ff, #7a00ff); /* Cyan to Purple Gradient */
     padding: 20px;
     text-align: center;
     border-bottom: 3px solid #5a00d4; /* Dark Purple */
     position: sticky;
     top: 0;
     z-index: 1000;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 6px rgba(255, 0, 0, 0.1);
 }
 
 h1 {
-    font-family: 'Fredoka One', cursive; /* Fun font for the header */
+    font-family: 'Fredoka One', Cursive; 
     font-size: 3em;
     color: #fff;
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
@@ -40,17 +40,16 @@ h1 {
 .nav {
     display: flex;
     justify-content: center;
-    gap: 15px;
+    gap: 5px;
     padding: 15px;
-    background-color: #fff;
-    border-bottom: 1px solid #ddd;
+    background-color: linear-gradient(45deg, #ff0000 #ff0000) ;
+    border-bottom: 1px solid #00d4ff;
     flex-wrap: wrap;
 }
 
 .nav-button {
     background: #00d4ff; /* Cyan */
     color: #fff;
-    border: none;
     padding: 10px 20px;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -60,8 +59,12 @@ h1 {
 }
 
 .nav-button:hover {
-    background: #7a00ff; /* Purple */
-    box-shadow: 0 4px 8px rgba(122, 0, 255, 0.3);
+    background: #00ddff; /* Lighter cyan on hover */
+    box-shadow: 0 4px 8px rgba(105, 0, 218, 0.3);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-origin: center;
+    border-radius: 10px;
+    transform: scale(1.05);
 }
 
 .search-container {
@@ -84,8 +87,8 @@ h1 {
 
 .searchbar:focus {
     outline: none;
-    border-color: #7a00ff; /* Purple */
-    box-shadow: 0 0 8px rgba(122, 0, 255, 0.3);
+    border-color: #00ffff; /* Purple */
+    box-shadow: 0 0 8px rgba(123, 0, 255, 0.3);
 }
 
 /* Game grid styles */
@@ -99,43 +102,192 @@ h1 {
 }
 
 /* Game card styles */
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
 .game-card {
     position: relative;
-    background: #fff; /* White background for the card */
-    border: 1px solid #ddd; /* Light border */
-    border-radius: 10px; /* Rounded corners */
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    background: transparent;
+    border: 3px solid #00ffff;
+    border-radius: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     overflow: hidden;
     cursor: pointer;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    text-align: center; /* Center-align content */
-    padding: 15px; /* Add padding inside the card */
-    min-height: 300px; /* Ensure cards have a consistent height */
+    text-align: center;
+    padding: 25px;
+    min-height: 380px;
+    width: 100%;
+    
+    /* macOS blobby effect properties */
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-origin: center;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(100px);
 }
 
-/* Game card hover effect */
+.blurred-bg {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, #00d4ff, #0099cc);
+    filter: blur(100px);
+    z-index: 1;
+    border-radius: 10px;
+    
+    /* Smooth morphing transition */
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+    transform: scale(1);
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+    color: #000;
+    transition: all 0.3s ease;
+}
+
+/* Enhanced macOS-style hover effects */
 .game-card:hover {
-    transform: scale(1.05); /* Slightly enlarge on hover */
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2); /* Stronger shadow on hover */
+    /* More noticeable scaling with slight rotation */
+    transform: scale(1.06) rotate(0.3deg);
+    
+    /* Dynamic shadow that mimics macOS depth */
+    box-shadow: 
+        0 16px 32px rgba(0, 212, 255, 0.25),
+        0 8px 16px rgba(0, 0, 0, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    
+    /* Subtle border glow */
+    border-color: #00d4ff;
+    border-width: 2px;
+    
+    /* Morphing border radius for blob effect */
+    border-radius: 25px 15px 30px 20px;
 }
 
-/* Game title styles */
+.game-card:hover .blurred-bg {
+    /* More noticeable blob scaling */
+    transform: scale(1.08) rotate(-0.5deg);
+    filter: blur(80px) saturate(1.15);
+    
+    /* Subtle color shift */
+    background: linear-gradient(135deg, #00e6ff, #00b3e6, #0080cc);
+    
+    /* Morphing shape */
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    animation: blob-morph 2s ease-in-out infinite alternate;
+}
+
+/* Blob morphing animation */
+@keyframes blob-morph {
+    0% {
+        border-radius: 1000% 40% 30% 70% / 60% 30% 70% 40%;
+    }
+    25% {
+        border-radius: 300% 60% 70% 40% / 50% 60% 30% 60%;
+    }
+    50% {
+        border-radius: 500% 30% 60% 40% / 30% 70% 60% 40%;
+    }
+    75% {
+        border-radius: 400% 70% 30% 60% / 60% 40% 50% 70%;
+    }
+    100% {
+        border-radius: 700% 30% 40% 60% / 40% 60% 70% 30%;
+    }
+}
+
+/* Enhanced content hover effects */
+.game-card:hover .content {
+    transform: translateY(-3px);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+}
+
 .game-title {
-    font-size: 1.4em; /* Larger font size for the title */
+    font-size: 1.4em;
     font-weight: bold;
-    color: #333; /* Dark text color */
-    margin: 10px 0; /* Add spacing around the title */
+    color: #333;
+    margin: 10px 0;
+    transition: all 0.3s ease;
 }
 
-/* Game iframe styles */
+.game-card:hover .game-title {
+    background: linear-gradient(90deg, #00aeff, #d400ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    transform: scale(1.01);
+}
+
 .game-frame {
-    width: 100%; /* Full width of the card */
-    height: 250px; /* Fixed height for the iframe */
-    border: none; /* Remove border */
-    border-radius: 5px; /* Rounded corners for the iframe */
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    width: 100%;
+    height: 240px;
+    border: none;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
 }
 
+.game-card:hover .game-frame {
+    border-radius: 8px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.fullscreen-btn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: #00d4ff;
+    color: #fff;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    z-index: 100;
+    font-size: 1.2em;
+    font-family: 'Fredoka One', cursive;
+    border-radius: 10px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.fullscreen-btn:hover {
+    background: #7a00ff;
+    box-shadow: 0 4px 8px rgba(122, 0, 255, 0.3);
+    transform: scale(1.1);
+    border-radius: 15px;
+}
+
+/* Optional: Add a subtle pulse effect */
+.game-card:hover::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #00ffff, #00d4ff, #0099cc, #7a00ff);
+    border-radius: inherit;
+    z-index: -1;
+    opacity: 0.7;
+    filter: blur(8px);
+    animation: pulse-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes pulse-glow {
+    0% {
+        opacity: 0.5;
+        transform: scale(0.98);
+    }
+    100% {
+        opacity: 0.8;
+        transform: scale(1.02);
+    }
+}
 .fullscreen-btn {
     position: absolute;
     top: 5px;
@@ -148,7 +300,7 @@ h1 {
     z-index: 100;
     font-size: 1.2em;
     font-family: 'Fredoka One', cursive; /* Fun font for fullscreen button */
-    border-radius: 5px;
+    border-radius: 10px;
     transition: all 0.3s ease;
 }
 
@@ -158,14 +310,55 @@ h1 {
 }
 
 footer {
-    background-color: #fff;
+    background: linear-gradient(90deg, #5a00d4, #00d4ff);
     text-align: center;
     padding: 20px;
-    border-top: 1px solid #ddd;
+  
     margin-top: auto;
     color: #666;
     font-size: 0.9em;
-    font-family: 'Poppins', sans-serif; /* Fun font for footer */
+    font-family: 'Poppins', sans-serif;
+    position: relative;
+    z-index: 1000;
+    box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+     
+}
+footer:hover {
+    background: rgba(122, 0, 255, 0.1);
+    transition: background 0.3s ease;
+     background: #00ddff; /* Lighter cyan on hover */
+    box-shadow: 0 4px 8px rgba(105, 0, 218, 0.3);
+    transition: all 3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-origin: center;
+    border-radius: 10px;
+    transform: scale(1.01);
+    
+    
+}
+
+.link-button {
+    background-color: #00d4ff; /* Cyan */
+    width: 25vw;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.3s ease;
+    font-family: 'Fredoka One', cursive; /* Fun font for link buttons */
+    color: #fff ;
+    font-weight: 100;
+    border-radius: 5px;
+
+}
+.link-button:hover {
+    box-shadow: 0 4px 8px rgba(105, 0, 218, 0.3);
+    transition: all 3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-origin: center;
+    border-radius: 10px;
+    transform: scale(1.01);
+    background-color: #00ddff;
+     transition: all 3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 /* Responsive Design */
@@ -260,7 +453,7 @@ footer {
 }
 
 #themeButton:hover {
-    color: #7a00ff; /* Highlight color for fun theme */
+    background: #7a00ff; /* Highlight color for fun theme */
 }
 
 .theme-menu {
@@ -307,7 +500,7 @@ body.calm-theme .theme-menu select {
     color: #f5f5f5;
     border: 1px solid #666;
 }
-.sndwatermark {
+.watermark {
     position: fixed;
     bottom: 10px;
     left: 10px;
@@ -320,7 +513,6 @@ body.calm-theme .theme-menu select {
     z-index: 1000; /* Ensure it stays on top */
     pointer-events: none; /* Prevent interaction with the watermark */
 }
-
 .tap-to-load {
     position: absolute;
     top: 50%;
@@ -334,5 +526,16 @@ body.calm-theme .theme-menu select {
     text-align: center;
     cursor: pointer;
     z-index: 10;
-    pointer-events: none; /* Prevent interaction with the message */
+    pointer-events: auto; /* Allow interaction with the message */
+    transition: 
+        background 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+        border-radius 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+        transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.tap-to-load:hover {
+    background: rgba(0, 221, 255, 0.9); /* Lighter cyan with fade */
+    box-shadow: 0 4px 8px rgba(105, 0, 218, 0.3);
+    border-radius: 10px;
+    transform: translate(-50%, -60%) scale(1.04) rotate(-1deg);
 }
