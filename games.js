@@ -463,17 +463,87 @@ new Game('Agar.io', 'https://www.crazygames.com/embed/agario', 'io'),
 
 // Filter games function
 function filterGames(category) {
-    const gameContainer = document.getElementById('gameContainer');
-    gameContainer.innerHTML = '';
+    const featuredContainer = document.getElementById('featuredGameContainer');
+    const gridBg = document.getElementById('gameGridBg');
+    const bottomBar = document.getElementById('bottomBar');
+
+    featuredContainer.innerHTML = '';
+    gridBg.innerHTML = '';
 
     const filteredGames = games.filter(game => category === 'all' || game.category === category);
 
     if (filteredGames.length === 0) {
-        gameContainer.innerHTML = '<p>No games found for this category.</p>';
-    } else {
-        filteredGames.forEach(game => {
-            const gameCard = game.createCard();
-            gameContainer.appendChild(gameCard);
-        });
+        featuredContainer.innerHTML = '<p>No games found for this category.</p>';
+        bottomBar.style.display = 'none';
+        return;
     }
+
+    // Featured game (first in list)
+    const featuredGame = filteredGames[0];
+    const featuredCard = featuredGame.createCard();
+    featuredCard.classList.add('featured-game-card');
+    // Remove tap-to-load and fullscreen for featured
+    featuredCard.querySelector('.tap-to-load').style.display = 'none';
+    featuredCard.querySelector('.fullscreen-btn').style.display = 'none';
+    const iframe = featuredCard.querySelector('.game-frame');
+    iframe.src = featuredGame.embedUrl;
+    iframe.style.display = 'block';
+    featuredContainer.appendChild(featuredCard);
+    bottomBar.style.display = 'flex';
+
+    // Background grid (rest of games)
+    filteredGames.slice(1, 13).forEach(game => {
+        const card = game.createCard();
+        card.style.width = '180px';
+        card.style.minHeight = '180px';
+        card.querySelector('.game-title').style.fontSize = '1em';
+        gridBg.appendChild(card);
+    });
 }
+
+// Fullscreen for featured game
+function fullscreenFeatured() {
+    const iframe = document.querySelector('.featured-game-card .game-frame');
+    if (iframe && iframe.requestFullscreen) iframe.requestFullscreen();
+}
+
+document.getElementById('searchInput').addEventListener('input', (e) => {
+    const searchTerm = e.target.value.toLowerCase();
+    const filteredGames = games.filter(game => game.title.toLowerCase().includes(searchTerm));
+    filterGames(filteredGames.length ? filteredGames[0].category : 'all');
+});
+
+// Initial display
+document.addEventListener('DOMContentLoaded', () => {
+    filterGames('all');
+});
+
+// Get container
+const gameContainer = document.getElementById('gameContainer');
+
+// Function to display all games initially
+function loadGames() {
+    gameContainer.innerHTML = ''; // clear container
+
+    games.forEach(game => {
+        const card = game.createCard(); // generate card
+        gameContainer.appendChild(card); // append to DOM
+    });
+}
+
+// Filter function (called by buttons)
+function filterGames(category) {
+    gameContainer.innerHTML = '';
+
+    games.forEach(game => {
+        if (category === 'all' || game.category === category) {
+            const card = game.createCard();
+            gameContainer.appendChild(card);
+        }
+    });
+}
+
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', () => {
+    loadGames();
+});
