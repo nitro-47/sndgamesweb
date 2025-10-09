@@ -3,45 +3,91 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Retro Arcade Hub</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Synapse Game Hub</title>
     <link id="themeStylesheet" rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css?family=Orbitron:700&display=swap" rel="stylesheet">
+    <style>
+     
+    </style>
 </head>
 <body class="crt">
+    <!-- Fixed Header -->
     <header>
-        <h1>SND GAME HUB</h1>
-        <p>THERE ARE STILL NOT WORKING GAMES, ALL WILL BE FIXED IN THE NEXT UPDATE</p>
-        <div class="theme-switcher">
-            <button id="themeButton" onclick="openThemeModal()">T</button>
+        <div class="header-left">
+            <h1>SYNAPSE GAME HUB</h1>
+            <p>THERE ARE STILL NOT WORKING GAMES, ALL WILL BE FIXED IN THE NEXT UPDATE</p>
+        </div>
+        
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        
+        <nav class="nav" id="nav">
+            <div class="main-categories">
+                <button class="nav-button" onclick="filterGames('all')">All Games</button>
+                <button class="nav-button" onclick="filterGames('arcade')">Arcade</button>
+                <button class="nav-button" onclick="filterGames('html')">HTML</button>
+                <button class="nav-button" onclick="filterGames('multiplayer')">Multiplayer</button>
+                <button class="nav-button" onclick="filterGames('io')">IO</button>
+                <button class="see-more-btn" id="seeMoreBtn">•••</button>
+            </div>
+            <div class="more-categories" id="moreCategories">
+                <button class="nav-button" onclick="filterGames('od')">Older Devices</button>
+                <button class="nav-button" onclick="filterGames('atari')">Atari</button>
+                <button class="nav-button" onclick="filterGames('car')">Car</button>
+                <button class="nav-button" onclick="filterGames('bike')">Bike</button>
+            </div>
+        </nav>
+        
+        <div class="header-right">
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search Any Game" class="searchbar">
+            </div>
+            <div class="theme-switcher">
+                <button id="themeButton" onclick="openThemeModal()">T</button>
+                <a href="apps.html">apps</a>
+            </div>
         </div>
     </header>
 
-    <nav class="nav">
-        <button class="nav-button" onclick="filterGames('all')">All Games</button>
-        <button class="nav-button" onclick="filterGames('arcade')">Arcade</button>
-        <button class="nav-button" onclick="filterGames('html')">HTML</button>
-        <button class="nav-button" onclick="filterGames('od')">Older Devices</button>
-        <button class="nav-button" onclick="filterGames('atari')">Atari</button>
-    </nav>
+    <!-- Hero Section -->
+    <section class="hero">
+        <h2>Welcome to Synapse Game Hub</h2>
+        <p>Discover and play hundreds of free online games in one place. From action to puzzles, we have something for everyone!</p>
+        <div class="hero-buttons">
+            <button class="hero-button" onclick="filterGames('all')">All Games</button>
+            <button class="hero-button" onclick="filterGames('popular')">Popular Games</button>
+            <button class="hero-button" onclick="filterGames('new')">New Releases</button>
+        </div>
+    </section>
 
-    <div class="search-container">
-        <input type="text" id="searchInput" placeholder="Search Any Game" class="searchbar">
-    </div>
+    <!-- Main Content Grid -->
+    <main>
+        <div class="game-grid" id="gameContainer"></div>
+    </main>
 
-    <div class="game-grid" id="gameContainer"></div>
+    <!-- Footer -->
+    <footer>
+        <h5>© 2025 NoxDev OR (NightDev). All rights reserved.</h5>
+        <a class="link-button" href="privacypolicyfull.html" target="_blank">Privacy Policy</a>
+        <button class="link-button" onclick="window.open('credits.html', '_blank')">Credits</button>
+       
+        <div class="watermark">synapseGames</div>
+    </footer>
 
-    <!-- Add this modal structure inside the <body> tag -->
+    <!-- Modals -->
     <div id="privacypolicy" class="modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closePrivacyModal()">&times;</span>
             <h2>Privacy Policy</h2>
             <p><strong>Last Updated:</strong> April 9, 2025</p>
-            <p>At Arcade Hub, your privacy is our priority. We do not collect, store, or share any personal information from our users. Our platform is designed to be simple, secure, and anonymous.</p>
+            <p>At Synapse Game Hub, your privacy is our priority. We do not collect, store, or share any personal information from our users. Our platform is designed to be simple, secure, and anonymous.</p>
             <p>For the full privacy policy, <a href="privacypolicyfull.html" target="_blank">click here</a>.</p>
         </div>
     </div>
 
-    <!-- Add this modal structure for the theme menu -->
     <div id="themeModal" class="modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeThemeModal()">&times;</span>
@@ -53,20 +99,12 @@
                 <option value="pasteltheme.css">Pastel Theme</option>
                 <option value="retrotheme.css">Retro Theme</option>
                 <option value="futuretheme.css">Future Theme</option>
-
             </select>
         </div>
     </div>
 
-    <footer>
-        <h5>MADE BY AKS-SOFT Copyright 2025. All rights reserved.</h5>
-        <button class="link-button" onclick="openPrivacyModal()">Privacy Policy</button>
-        <button class="link-button" onclick="window.open('credits.html', '_blank')">Credits</button>
-
-                <div class="sndwatermark">sndGames</div>
-    </footer>
-    
-    <script src="games.js"></script>
-    <script src="script.js"></script>
+    <!-- JavaScript -->
+   <script src="games.js"></script>
+   <link rel="stylesheet" href="style.css">
 </body>
 </html>
